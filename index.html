@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Aby Alex</title>
+<meta name="claude:search" content="A personal professional website for a medical doctor working across clinical practice, occupational health, healthcare quality and AI in healthcare. Visitors read a profile, highlights, a work timeline, education, skills and contact details. Navy and white design with teal accents and a portrait over an ECG-to-neural-network illustration. A portfolio or online CV page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1724);
+--ink:light-dark(#1f2933,#e6edf3);
+--soft:light-dark(#52606d,#9fb0c0);
+--navy:#1b3a5c;--navy2:#132b45;
+--teal:light-dark(#0f8f8f,#2cc4c4);
+--tint:light-dark(#eef6f6,#112233);
+--line:light-dark(#dfe6ec,#22364b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:28px}
+h3{font-size:19px;font-weight:700}
+a{color:var(--teal)}
+img{max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--navy2);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:Manrope,sans-serif;font-size:18px;margin-right:auto}
+nav .scroll{display:flex;gap:4px}
+nav a{color:#cfe0ee;text-decoration:none;padding:10px 10px;font-size:15px;border-radius:6px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:#fff;background:#ffffff14;outline:none}
+@media(max-width:720px){nav b{flex-basis:100%;padding-top:10px}nav .wrap{gap:0}nav .scroll{margin:0 -10px}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(42px,6vw,68px);font-weight:800;margin:6px 0 16px}
+.hero .role{font-size:clamp(18px,2vw,22px);color:#cfe0ee;max-width:34ch;margin:0 0 22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.tags li{background:#ffffff14;border:1px solid #ffffff2b;color:#fff;padding:6px 12px;border-radius:999px;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none}
+.btn.p{background:#14a3a3;color:#fff}.btn.p:hover{background:#0f8f8f}
+.btn.s{border:1px solid #ffffff55;color:#fff}.btn.s:hover{background:#ffffff14}
+.btn:focus-visible{outline:3px solid #7fe3e3;outline-offset:2px}
+.art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;justify-self:center}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art img{position:absolute;left:18%;top:18%;width:64%;border-radius:50%;border:6px solid #fff;box-shadow:0 24px 50px #00000055}
+.badge{position:absolute;right:0;bottom:8%;background:#fff;color:#1f2933;border-radius:12px;padding:12px 16px;box-shadow:0 14px 30px #0000004d;max-width:58%}
+.badge b{display:block;font-family:Manrope,sans-serif;color:#0f8f8f;font-size:15px}
+.badge span{font-size:13px;line-height:1.35;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:400px;order:-1}}
+
+/* figures strip */
+.strip{background:var(--navy2);color:#fff;padding:26px max(5vw,16px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.strip div div{font-family:Manrope,sans-serif;font-size:clamp(26px,3vw,36px);font-weight:800;color:#5fd4d4}
+.strip p{margin:2px 0 0;color:#cfe0ee;font-size:14px;line-height:1.4}
+@media(max-width:720px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
+.about p{font-size:17px;max-width:66ch;margin:0 0 16px}
+.about .lead{font-family:Manrope,sans-serif;font-size:clamp(22px,2.4vw,28px);line-height:1.3;font-weight:700;color:var(--ink)}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* highlights */
+.hl{background:var(--tint)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .k{color:var(--teal);font-weight:600;font-size:14px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card.big{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.big .k{color:#5fd4d4}.card.big p{color:#cfe0ee}
+.card.big h3{font-size:24px}
+
+/* experience */
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:8px}
+.tl>li{position:relative;padding:0 0 40px 32px}
+.tl>li::before{content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.tl>li.now::before{background:var(--teal)}
+.tl .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;align-items:baseline}
+.tl .when{color:var(--teal);font-weight:600;font-size:15px;white-space:nowrap}
+.tl .org{color:var(--soft);margin:4px 0 12px;font-weight:500}
+.tl ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+.tl .now-tag{display:inline-block;background:var(--teal);color:#fff;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.tl .ach{color:var(--teal);font-weight:600}
+
+/* education */
+.edu{background:var(--navy);color:#fff}
+.edu h2{color:#fff}
+.edu .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px;background:#ffffff22;border-radius:14px;overflow:hidden}
+.edu .grid>div{background:var(--navy);padding:26px}
+.edu .yr{font-family:Manrope,sans-serif;font-size:28px;font-weight:800;color:#5fd4d4}
+.edu h3{margin:8px 0 6px}
+.edu p{margin:0;color:#cfe0ee;font-size:15px}
+
+/* skills */
+.sk .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);background:var(--tint);border-radius:10px;padding:12px 16px;font-weight:500}
+.lang{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lang li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.lang span{color:var(--soft)}
+@media(max-width:820px){.sk .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.ct{background:var(--navy2);color:#fff}
+.ct h2{color:#fff;margin-bottom:12px}
+.ct .intro{color:#cfe0ee;max-width:56ch;margin:0 0 32px;font-size:17px}
+.ct .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.ct .grid>div{background:#ffffff0f;border:1px solid #ffffff22;border-radius:14px;padding:22px}
+.ct .lbl{color:#5fd4d4;font-size:14px;font-weight:600;margin-bottom:6px}
+.ct .val{font-size:17px;overflow-wrap:anywhere;color:#fff}
+.ct a.val{text-decoration:none}.ct a.val:hover{text-decoration:underline}
+.copy{margin-top:12px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #ffffff44;background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:#ffffff14}.copy:focus-visible{outline:3px solid #7fe3e3}
+.ref{margin-top:28px;color:#cfe0ee;font-size:15px}
+footer{background:#0c1f33;color:#9fb0c0;padding:22px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Dr Aby Alex</b>
+    <div class="scroll">
+      <a href="#about">About</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Dr Aby Alex</h1>
+      <p class="role">Medical doctor bringing clinical care, occupational health and quality systems together with practical AI.</p>
+      <ul class="tags">
+        <li>MBBS</li><li>AFIH</li><li>NABH quality manager</li><li>Open AI leader</li><li>AI in healthcare</li>
+      </ul>
+      <div class="cta">
+        <a class="btn p" href="#contact">Get in touch</a>
+        <a class="btn s" href="https://www.linkedin.com/in/aby-alex-1791a9b3" target="_blank" rel="noopener">LinkedIn profile</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 520 520">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#2cc4c4" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#2cc4c4" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5fd4d4"/>
+            <stop offset="1" stop-color="#2f6a9e"/>
+          </linearGradient>
+        </defs>
+        <circle cx="260" cy="260" r="255" fill="url(#glow)"/>
+        <circle cx="260" cy="260" r="232" fill="none" stroke="#ffffff1c" stroke-width="1"/>
+        <circle cx="260" cy="260" r="200" fill="none" stroke="url(#ring)" stroke-width="3" stroke-dasharray="4 10"/>
+        <!-- ECG line on the left turning into a network on the right -->
+        <path d="M0 300 H70 l14 -30 l16 70 l16 -110 l16 90 l12 -20 H170" fill="none" stroke="#5fd4d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <g stroke="#9fd8ff" stroke-width="2" opacity=".85">
+          <line x1="400" y1="90" x2="470" y2="150"/><line x1="470" y1="150" x2="500" y2="250"/>
+          <line x1="470" y1="150" x2="430" y2="230"/><line x1="430" y1="230" x2="500" y2="250"/>
+          <line x1="400" y1="90" x2="430" y2="230"/><line x1="500" y1="250" x2="480" y2="340"/>
+        </g>
+        <g fill="#fff"><circle cx="400" cy="90" r="9"/><circle cx="500" cy="250" r="8"/><circle cx="480" cy="340" r="6"/></g>
+        <g fill="#5fd4d4"><circle cx="470" cy="150" r="11"/><circle cx="430" cy="230" r="8"/></g>
+        <!-- plus mark -->
+        <g fill="#fff" opacity=".9"><rect x="70" y="92" width="34" height="10" rx="3"/><rect x="82" y="80" width="10" height="34" rx="3"/></g>
+      </svg>
+      <img src="photo.png" alt="Portrait of Dr Aby Alex" width="320" height="320">
+      <div class="badge"><b>First prize, PulmoGuard</b><span>IEDC Innovation Challenge 2026, GMC Calicut</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="strip" aria-label="At a glance">
+  <div class="wrap">
+    <div><div>4+ years</div><p>clinical practice since MBBS (2022)</p></div>
+    <div><div>1st prize</div><p>IEDC Innovation Challenge 2026</p></div>
+    <div><div>Best project</div><p>IIM Kozhikode HCM, batch 08</p></div>
+    <div><div>4 languages</div><p>English (OET 8), Malayalam, Hindi, Tamil</p></div>
+  </div>
+</section>
+
+<section id="about" class="about band">
+  <div class="wrap">
+    <h2>A clinician who builds better systems</h2>
+    <div>
+      <p class="lead">I work where patient care, workplace safety and healthcare technology meet.</p>
+      <p>Trained at Amala Institute of Medical Sciences, I have worked in pulmonology at Apollo Adlux Hospital, in sports medicine at the Indian Super League, and as Factory Medical Officer at Apollo Tyres, Perambra, where I run medical protocols, safety programmes and health awareness for the industrial workforce.</p>
+      <p>Alongside clinical work I lead quality and AI projects: NABH clinical audits, an injury prediction AI pilot, an award-winning respiratory innovation, and research on how medical large language models behave. My training spans AI in healthcare at IISc Bangalore, healthcare management and AI at IIM Kozhikode, and industrial health at RLI Shillong.</p>
+    </div>
+  </div>
+</section>
+
+<section id="highlights" class="hl band">
+  <div class="wrap">
+    <h2>Highlights</h2>
+    <div class="cards">
+      <div class="card big">
+        <span class="k">Innovation award</span>
+        <h3>PulmoGuard</h3>
+        <p>First prize winner, IEDC Innovation Challenge 2026, Government Medical College Calicut.</p>
+      </div>
+      <div class="card">
+        <span class="k">Best project, IIM Kozhikode</span>
+        <h3>AI-powered Net Promoter Score</h3>
+        <p>Integrating artificial intelligence into NPS systems for enhanced customer insight and predictive analytics. Led as capstone project manager.</p>
+      </div>
+      <div class="card">
+        <span class="k">Research</span>
+        <h3>Emergent behaviours in medical LLMs</h3>
+        <p>A systematic review on emergent behaviours in medical large language models.</p>
+      </div>
+      <div class="card">
+        <span class="k">Workplace health</span>
+        <h3>Hand injury prevention programme</h3>
+        <p>Conducted hand injury prevention training for employees at Apollo Tyres, Kerala.</p>
+      </div>
+      <div class="card">
+        <span class="k">Applied AI pilot</span>
+        <h3>Injury prediction AI model</h3>
+        <p>Pilot project on an AI model to predict workplace injuries at Apollo Tyres.</p>
+      </div>
+      <div class="card">
+        <span class="k">Recognition</span>
+        <h3>Best employee of the month</h3>
+        <p>Awarded during junior residency at Apollo Adlux Hospital, Kochi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="band">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="tl">
+      <li class="now">
+        <div class="top"><h3>Factory Medical Officer <span class="now-tag">Current</span></h3><span class="when">From 23/09/2026</span></div>
+        <div class="org">Apollo Tyres Ltd, Perambra, in contract with Apollo Adlux Hospital</div>
+      </li>
+      <li>
+        <div class="top"><h3>Capstone Project Manager</h3><span class="when">2025 – 2026</span></div>
+        <div class="org">IIM Kozhikode, Professional Certificate Programme in Healthcare Management and AI Applications, batch 08</div>
+        <ul><li>Led the capstone “Integrating Artificial Intelligence into Net Promoter Score (NPS) Systems for Enhanced Customer Insight and Predictive Analytics”, named best project of the batch.</li></ul>
+      </li>
+      <li>
+        <div class="top"><h3>Factory Medical Officer</h3><span class="when">01/09/2024 – 15/05/2026</span></div>
+        <div class="org">Apollo Tyres, Perambra</div>
+        <ul>
+          <li>Implemented medical protocols for Apollo management, with communication and decision making alongside management.</li>
+          <li>Delivered health awareness programmes for the industrial workforce, improving compliance and early reporting.</li>
+          <li>Conducted “Hand injury prevention awareness” programmes for employees.</li>
+          <li>BLS training provider and safety committee member.</li>
+          <li>Contributed to the British Safety Society audit.</li>
+          <li>Pilot project: injury prediction AI model.</li>
+        </ul>
+      </li>
+      <li>
+        <div class="top"><h3>Players’ room supervisor</h3><span class="when">2024 – 25</span></div>
+        <div class="org">Indian Super League, Kochi · Diploma in Sports Medicine, FIFA (2024)</div>
+      </li>
+      <li>
+        <div class="top"><h3>Junior Resident</h3><span class="when">10/11/2022 – 08/06/2024</span></div>
+        <div class="org">Apollo Adlux Hospital, Kochi</div>
+        <ul>
+          <li>Worked in the pulmonary function test lab and allergy clinic.</li>
+          <li>Assisted in bronchoscopy and thoracoscopy.</li>
+          <li>Conducted clinical and quality audits, contributing to workflow standardisation and compliance improvement.</li>
+          <li>Coordinated multidisciplinary clinical care and academic activities across departments.</li>
+          <li><span class="ach">Achievement:</span> best employee of the month award.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="education" class="edu band">
+  <div class="wrap">
+    <h2>Education and credentials</h2>
+    <div class="grid">
+      <div><div class="yr">2026</div><h3>Associate Fellow of Industrial Health (AFIH)</h3><p>Regional Labour Institute, Shillong · June – August 2026</p></div>
+      <div><div class="yr">2025–26</div><h3>Healthcare Management and AI Applications</h3><p>Professional Certificate Programme, IIM Kozhikode · batch 08</p></div>
+      <div><div class="yr">2024</div><h3>AI in Healthcare</h3><p>Indian Institute of Science (IISc), Bangalore · 3rd batch</p></div>
+      <div><div class="yr">2024</div><h3>Diploma in Sports Medicine</h3><p>FIFA</p></div>
+      <div><div class="yr">2016–22</div><h3>MBBS</h3><p>Amala Institute of Medical Sciences, Thrissur</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="sk band">
+  <div class="wrap">
+    <div>
+      <h2>Skills</h2>
+      <ul class="chips">
+        <li>Medical management</li>
+        <li>NABH quality and clinical audit</li>
+        <li>Clinical care coordination</li>
+        <li>AI in healthcare: evaluation and governance</li>
+        <li>Project management</li>
+        <li>Occupational health and safety</li>
+        <li>BLS training</li>
+        <li>Effective communication</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Languages</h2>
+      <ul class="lang">
+        <li>English <span>OET grade 8</span></li>
+        <li>Malayalam</li>
+        <li>Hindi <span>Intermediate</span></li>
+        <li>Tamil</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="ct band">
+  <div class="wrap">
+    <h2>Let’s work together</h2>
+    <p class="intro">Open to conversations on occupational health, healthcare quality, and AI projects in clinical settings.</p>
+    <div class="grid">
+      <div>
+        <div class="lbl">Email</div>
+        <a class="val" href="mailto:abyalex15@gmail.com">abyalex15@gmail.com</a><br>
+        <button class="copy" id="copy-email" type="button" data-v="abyalex15@gmail.com">Copy email</button>
+      </div>
+      <div>
+        <div class="lbl">Phone</div>
+        <a class="val" href="tel:+919497487393">+91 94974 87393</a><br>
+        <button class="copy" id="copy-phone" type="button" data-v="+91 94974 87393">Copy number</button>
+      </div>
+      <div>
+        <div class="lbl">LinkedIn</div>
+        <a class="val" href="https://www.linkedin.com/in/aby-alex-1791a9b3" target="_blank" rel="noopener">linkedin.com/in/aby-alex-1791a9b3</a>
+      </div>
+    </div>
+    <p class="ref">Based in Kerala, India. References available on request.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Dr Aby Alex</span><span>Medical doctor · AFIH · AI in healthcare</span></div>
+</footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const t = b.textContent;
+      try { await navigator.clipboard.writeText(b.dataset.v); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy above'; }
+      setTimeout(() => { b.textContent = t; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>
